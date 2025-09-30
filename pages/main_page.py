@@ -1,6 +1,5 @@
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
+import time
+import allure
 from .base_page import BasePage
 from locators.main_page_locators import MainPageLocators
 
@@ -11,71 +10,57 @@ class MainPage(BasePage):
         super().__init__(driver)
         self.locators = MainPageLocators()
 
+    @allure.step('Нажимаем верхнюю кнопку "Заказать"')
     def click_top_order_button(self):
         self.click_element(self.locators.ORDER_BUTTON_TOP)
 
+    @allure.step('Нажимаем логотип Самоката')
     def click_scooter_logo(self):
         self.click_element(self.locators.SCOOTER_LOGO)
 
+    @allure.step('Нажимаем логотип Яндекса')
     def click_yandex_logo(self):
         self.click_element(self.locators.YANDEX_LOGO)  
 
-
+    @allure.step('Прокручиваем страницу вниз и нажимаем нижнюю кнопку "Заказать"')
     def click_bottom_order_button(self):
-         self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-         WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(self.locators.ORDER_BUTTON_BOTTOM))
-         self.click_element(self.locators.ORDER_BUTTON_BOTTOM)   
+        self.scroll_to_bottom()
+        self.wait_for_clickable(self.locators.ORDER_BUTTON_BOTTOM)
+        self.click_element(self.locators.ORDER_BUTTON_BOTTOM)
+         
+    @allure.step('Прокручиваем к разделу FAQ')
+    def scroll_to_faq(self):             
+        self.scroll_to_element(self.locators.FAQ_SECTION)
+        time.sleep(1)    
+                   
 
-
-    def scroll_to_faq(self):
-        faq_section = self.find_element(self.locators.FAQ_SECTION)        
-        self.driver.execute_script("arguments[0].scrollIntoView();", faq_section)
-        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(self.locators.FAQ_SECTION))
-        
-
-    def is_faq_section_visible(self):
-        self.scroll_to_faq()
-        return self.is_element_visible(self.locators.FAQ_SECTION)
-
+    @allure.step('Нажимаем на вопрос FAQ с индексом {index}')
     def click_faq_question(self, index):
         self.scroll_to_faq()  
         questions = self.find_elements(self.locators.FAQ_QUESTIONS)
         if index < len(questions):           
             questions[index].click()
-            WebDriverWait(self.driver, 3).until(lambda driver: self.is_faq_answer_visible(index))                                        
+            time.sleep(0.5)                                                             
         else:
             raise ValueError(f"Вопрос с индексом {index} не найден")
-        
+
+
+    @allure.step('Получаем текст ответа FAQ с индексом {index}')    
     def get_faq_answer_text(self, index):        
         answers = self.find_elements(self.locators.FAQ_ANSWERS)
         return answers[index].text if index < len(answers) else None    
     
+    
+    @allure.step('Проверяем видимость ответа FAQ с индексом {index}')
     def is_faq_answer_visible(self, index):
         answers = self.find_elements(self.locators.FAQ_ANSWERS)
         return answers[index].is_displayed() if index < len(answers) else False
+        
     
-
+    @allure.step('Нажимаем кнопку "Заказать" ({button_type})')
     def click_order_button(self, button_type='top'):
         if button_type == 'top':
             self.click_top_order_button()
         else:
             self.click_bottom_order_button()    
         
-
-
-
-
-    
-    
-
-    
-    
-    
-        
-    
-   
-                             
-
-    
-         
-                

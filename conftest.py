@@ -18,8 +18,8 @@ def main_page(driver):
 
 
 @pytest.fixture
-def open_main_page(main_page):    
-    def _open_main_page():
-        main_page.driver.get(TestData.BASE_URL)
-        return main_page
-    return _open_main_page
+def open_main_page(driver):    
+    from pages.main_page import MainPage
+    main_page = MainPage(driver)
+    main_page.open_url(TestData.BASE_URL)  
+    return main_page
