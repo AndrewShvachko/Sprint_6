@@ -49,6 +49,12 @@ class BasePage:
         return WebDriverWait(self.driver, timeout).until(
             EC.visibility_of_element_located(locator)
         )
+    
+    @allure.step('Ждем пока элемент станет видимым')
+    def wait_for_element_displayed(self, element, timeout=10):
+        return WebDriverWait(self.driver, timeout).until(
+        lambda driver: element.is_displayed()
+    )
 
 
     @allure.step('Ждем пока элемент станет кликабельным')
@@ -99,6 +105,11 @@ class BasePage:
     @allure.step('Прокручиваем к элементу {locator}')
     def scroll_to_element(self, locator):
         element = self.find_element(locator)
-        self.driver.execute_script("arguments[0].scrollIntoView();", element)   
+        self.driver.execute_script("arguments[0].scrollIntoView();", element)
+
+    @allure.step('Выполняем JavaScript клик на элементе {locator}')
+    def js_click(self, locator):
+        element = self.find_element(locator)
+        self.driver.execute_script("arguments[0].click();", element)       
         
            

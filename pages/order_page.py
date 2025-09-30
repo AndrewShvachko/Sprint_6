@@ -34,8 +34,7 @@ class OrderPage(BasePage):
         date_input = self.find_element(self.locators.DATE_INPUT)
         date_input.clear()
         date_input.send_keys(date)
-        comment_field = self.find_element(self.locators.COMMENT_INPUT)
-        self.driver.execute_script("arguments[0].click();", comment_field)
+        self.js_click(self.locators.COMMENT_INPUT)
 
     @allure.step('Заполняем персональную информацию')
     def fill_personal_info(self, name, last_name, address, metro_station, phone):

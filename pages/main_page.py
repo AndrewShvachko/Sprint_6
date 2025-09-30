@@ -1,4 +1,4 @@
-import time
+
 import allure
 from .base_page import BasePage
 from locators.main_page_locators import MainPageLocators
@@ -31,7 +31,7 @@ class MainPage(BasePage):
     @allure.step('Прокручиваем к разделу FAQ')
     def scroll_to_faq(self):             
         self.scroll_to_element(self.locators.FAQ_SECTION)
-        time.sleep(1)    
+        self.wait_for_element_visible(self.locators.FAQ_SECTION)    
                    
 
     @allure.step('Нажимаем на вопрос FAQ с индексом {index}')
@@ -40,10 +40,13 @@ class MainPage(BasePage):
         questions = self.find_elements(self.locators.FAQ_QUESTIONS)
         if index < len(questions):           
             questions[index].click()
-            time.sleep(0.5)                                                             
+            answers = self.find_elements(self.locators.FAQ_ANSWERS)
+            if index < len(answers):
+                self.wait_for_element_displayed(answers[index])          
         else:
-            raise ValueError(f"Вопрос с индексом {index} не найден")
-
+            raise ValueError(f"Вопрос с индексом {index} не найден")            
+                                                                        
+        
 
     @allure.step('Получаем текст ответа FAQ с индексом {index}')    
     def get_faq_answer_text(self, index):        

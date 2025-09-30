@@ -25,7 +25,7 @@ class TestLogos:
         main_page.switch_to_new_window() 
         current_url = main_page.get_current_url()
         assert "dzen.ru" in current_url, f"URL {current_url} не содержит dzen.ru"
-        main_page.close_current_window()
+        
        
 
                  
